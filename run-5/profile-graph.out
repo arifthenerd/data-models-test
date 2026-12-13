@@ -1,0 +1,12 @@
+Script started on 2026-12-01 19:25:32-05:00 [COMMAND="python3 -I ask.py graph profile" <not executed on terminal>]
+select n.label, e.type, n.props, e.props from edges e join
+  nodes n on n.id = e.dst
+  where e.src = ? and e.type in ('WORKED_AT', 'HAS_SKILL')
+plan  SEARCH e USING INDEX e_out (src=? AND type=?)
+      SEARCH n USING INTEGER PRIMARY KEY (rowid=?)
+rows  9
+first ('Skill', 'HAS_SKILL', '{"name": "Rust"}', None)
+time  median 0.017 ms
+      (7 runs, min 0.007, max 0.074)
+
+Script done on 2026-12-01 19:25:32-05:00 [COMMAND_EXIT_CODE="0"]

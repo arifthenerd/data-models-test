@@ -1,0 +1,187 @@
+{
+ "sqlite": "3.45.1",
+ "python": "3.12.3",
+ "people": 100000,
+ "companies": 200,
+ "connections_stored": 1999766,
+ "runs": 7,
+ "target_company": "Nimbus Analytics",
+ "queries": {
+  "profile": {
+   "rel": {
+    "median_ms": 0.005,
+    "min_ms": 0.004,
+    "max_ms": 0.161,
+    "rows": 1,
+    "plan": [
+     "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+     "CORRELATED SCALAR SUBQUERY 1",
+     "SEARCH x USING INDEX pos_person (person_id=?)",
+     "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)",
+     "CORRELATED SCALAR SUBQUERY 2",
+     "USE TEMP B-TREE FOR json_group_array(ORDER BY)",
+     "SEARCH ps USING PRIMARY KEY (person_id=?)",
+     "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+    ],
+    "sql": "select json_object('name', p.name, 'headline', p.headline, 'positions', (select json_group_array(json_object('company', c.name, 'title', x.title, 'start', x.start_year, 'end', x.end_year)) from positions x join companies c on c.id = x.company_id where x.person_id = p.id), 'skills', (select json_group_array(s.name order by s.name) from person_skills ps join skills s on s.id = ps.skill_id where ps.person_id = p.id)) from people p where p.id = ?"
+   },
+   "doc": {
+    "median_ms": 0.002,
+    "min_ms": 0.001,
+    "max_ms": 0.024,
+    "rows": 1,
+    "plan": [
+     "SEARCH profiles USING INTEGER PRIMARY KEY (rowid=?)"
+    ],
+    "sql": "select doc from profiles where id = ?"
+   },
+   "graph": {
+    "median_ms": 0.007,
+    "min_ms": 0.007,
+    "max_ms": 0.045,
+    "rows": 9,
+    "plan": [
+     "SEARCH e USING INDEX e_out (src=? AND type=?)",
+     "SEARCH n USING INTEGER PRIMARY KEY (rowid=?)"
+    ],
+    "sql": "select n.label, e.type, n.props, e.props from edges e join nodes n on n.id = e.dst where e.src = ? and e.type in ('WORKED_AT', 'HAS_SKILL')"
+   }
+  },
+  "worked_at": {
+   "rel": {
+    "median_ms": 0.124,
+    "min_ms": 0.117,
+    "max_ms": 0.632,
+    "rows": 425,
+    "plan": [
+     "SEARCH c USING COVERING INDEX sqlite_autoindex_companies_1 (name=?)",
+     "SEARCH x USING INDEX pos_company (company_id=?)",
+     "USE TEMP B-TREE FOR DISTINCT"
+    ],
+    "sql": "select distinct x.person_id from positions x join companies c on c.id = x.company_id where c.name = ? order by 1"
+   },
+   "doc": {
+    "median_ms": 130.066,
+    "min_ms": 126.442,
+    "max_ms": 143.873,
+    "rows": 425,
+    "plan": [
+     "SCAN p",
+     "SCAN e VIRTUAL TABLE INDEX 3:"
+    ],
+    "sql": "select distinct p.id from profiles p, json_each(p.doc, '$.positions') e where e.value ->> 'company' = ? order by 1"
+   },
+   "graph": {
+    "median_ms": 43.81,
+    "min_ms": 43.254,
+    "max_ms": 51.054,
+    "rows": 425,
+    "plan": [
+     "SEARCH e USING COVERING INDEX e_out (ANY(src) AND type=?)",
+     "BLOOM FILTER ON c (id=?)",
+     "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+    ],
+    "sql": "select distinct e.src from nodes c join edges e on e.dst = c.id and e.type = 'WORKED_AT' where c.label = 'Company' and c.props ->> 'name' = ? order by 1"
+   },
+   "same_answer": true
+  },
+  "near_rust": {
+   "rel": {
+    "median_ms": 4.543,
+    "min_ms": 4.486,
+    "max_ms": 5.141,
+    "rows": 1,
+    "plan": [
+     "CO-ROUTINE near",
+     "SETUP",
+     "SCAN CONSTANT ROW",
+     "RECURSIVE STEP",
+     "SCAN n",
+     "SEARCH c USING PRIMARY KEY (a=?)",
+     "USE TEMP B-TREE FOR count(DISTINCT)",
+     "SEARCH s USING COVERING INDEX sqlite_autoindex_skills_1 (name=?)",
+     "SCAN n",
+     "SEARCH ps USING COVERING INDEX ps_skill (skill_id=? AND person_id=?)"
+    ],
+    "sql": "with recursive near(id, depth) as (select ?, 0 union select c.b, n.depth + 1 from near n join connections c on c.a = n.id where n.depth < 3) select count(distinct n.id) from near n join person_skills ps on ps.person_id = n.id join skills s on s.id = ps.skill_id where s.name = 'Rust' and n.id <> 1"
+   },
+   "doc": {
+    "median_ms": 14.602,
+    "min_ms": 13.441,
+    "max_ms": 14.965,
+    "rows": 1,
+    "plan": [
+     "CO-ROUTINE near",
+     "SETUP",
+     "SCAN CONSTANT ROW",
+     "RECURSIVE STEP",
+     "SCAN n",
+     "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+     "SCAN f VIRTUAL TABLE INDEX 3:",
+     "USE TEMP B-TREE FOR count(DISTINCT)",
+     "SCAN n",
+     "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+     "CORRELATED SCALAR SUBQUERY 3",
+     "SCAN s VIRTUAL TABLE INDEX 3:"
+    ],
+    "sql": "with recursive near(id, depth) as (select ?, 0 union select f.value, n.depth + 1 from near n join profiles p on p.id = n.id, json_each(p.doc, '$.connections') f where n.depth < 3) select count(distinct n.id) from near n join profiles p on p.id = n.id where exists (select 1 from json_each(p.doc, '$.skills') s where s.value = 'Rust') and n.id <> 1"
+   },
+   "graph": {
+    "median_ms": 5.159,
+    "min_ms": 5.019,
+    "max_ms": 5.595,
+    "rows": 1,
+    "plan": [
+     "CO-ROUTINE near",
+     "SETUP",
+     "SCAN CONSTANT ROW",
+     "RECURSIVE STEP",
+     "SCAN n",
+     "SEARCH e USING COVERING INDEX e_out (src=? AND type=?)",
+     "USE TEMP B-TREE FOR count(DISTINCT)",
+     "SCAN n",
+     "SEARCH h USING COVERING INDEX e_in (dst=? AND type=? AND src=?)",
+     "SCALAR SUBQUERY 3",
+     "SEARCH nodes USING INDEX n_label (label=?)"
+    ],
+    "sql": "with recursive near(id, depth) as (select ?, 0 union select e.dst, n.depth + 1 from near n join edges e on e.src = n.id and e.type = 'KNOWS' where n.depth < 3) select count(distinct n.id) from near n join edges h on h.src = n.id and h.type = 'HAS_SKILL' and h.dst = (select id from nodes where label = 'Skill' and props ->> 'name' = 'Rust') where n.id <> 1"
+   },
+   "same_answer": true
+  }
+ },
+ "rename": {
+  "from": "Nimbus Analytics",
+  "to": "Nimbus Analytics Inc",
+  "rel": {
+   "rows": 1,
+   "ms": 1.397
+  },
+  "graph": {
+   "rows": 1,
+   "ms": 2.345
+  },
+  "doc": {
+   "rows": 425,
+   "ms": 152.955,
+   "bytes_rewritten": 200562
+  }
+ },
+ "sizes_mb": {
+  "rel": 51.3,
+  "doc": 52.5,
+  "graph": 206.6
+ },
+ "graph_fix": {
+  "index": "create index n_name on nodes(label, props ->> 'name')",
+  "median_ms": 0.078,
+  "min_ms": 0.077,
+  "max_ms": 0.129,
+  "rows": 425,
+  "plan": [
+   "SEARCH c USING INDEX n_name (label=? AND <expr>=?)",
+   "SEARCH e USING COVERING INDEX e_in (dst=? AND type=?)",
+   "USE TEMP B-TREE FOR DISTINCT"
+  ],
+  "same_answer": true
+ }
+}

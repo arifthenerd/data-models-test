@@ -1,0 +1,14 @@
+Script started on 2026-12-01 19:25:32-05:00 [COMMAND="python3 -I ask.py rel worked_at" <not executed on terminal>]
+select distinct x.person_id from positions x join companies
+  c on c.id = x.company_id
+  where c.name = ? order by 1
+plan  SEARCH c USING COVERING INDEX
+        sqlite_autoindex_companies_1 (name=?)
+      SEARCH x USING INDEX pos_company (company_id=?)
+      USE TEMP B-TREE FOR DISTINCT
+rows  425
+first (532,)
+time  median 0.140 ms
+      (7 runs, min 0.120, max 0.803)
+
+Script done on 2026-12-01 19:25:32-05:00 [COMMAND_EXIT_CODE="0"]

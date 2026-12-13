@@ -1,0 +1,14 @@
+Script started on 2026-12-01 19:25:34-05:00 [COMMAND="python3 -I ask.py graph worked_at" <not executed on terminal>]
+select distinct e.src from nodes c join edges e on e.dst =
+  c.id and e.type = 'WORKED_AT'
+  where c.label = 'Company' and c.props ->> 'name' = ? order
+  by 1
+plan  SEARCH c USING INDEX n_name (label=? AND <expr>=?)
+      SEARCH e USING COVERING INDEX e_in (dst=? AND type=?)
+      USE TEMP B-TREE FOR DISTINCT
+rows  425
+first (532,)
+time  median 0.074 ms
+      (7 runs, min 0.074, max 0.144)
+
+Script done on 2026-12-01 19:25:34-05:00 [COMMAND_EXIT_CODE="0"]
