@@ -1,0 +1,19 @@
+Script started on 2026-12-11 21:25:22-05:00 [COMMAND="sqlite3 -echo -header -column rel.db < dana-rel.sql" <not executed on terminal>]
+select * from people where id = 1;
+id  name          headline     
+--  ------------  -------------
+1   Dana Example  Data Engineer
+select * from positions where person_id = 1;
+person_id  company_id  title              start_year  end_year
+---------  ----------  -----------------  ----------  --------
+1          2           Senior Engineer    2000        2002    
+1          18          Software Engineer  2002        2003    
+1          1           Data Engineer      2003        2004    
+select * from companies where id in (2, 18, 1);
+id  name           
+--  ---------------
+1   Atlas Analytics
+2   Atlas Cloud    
+18  Blue Software  
+
+Script done on 2026-12-11 21:25:22-05:00 [COMMAND_EXIT_CODE="0"]

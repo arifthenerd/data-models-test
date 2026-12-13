@@ -1,0 +1,9 @@
+Script started on 2026-12-11 21:25:23-05:00 [COMMAND="sqlite3 -echo -column graph.db < rename-graph.sql" <not executed on terminal>]
+update nodes
+set props = json_set(props, '$.name', 'Nimbus Analytics Inc')
+where label = 'Company'
+  and props ->> 'name' = 'Nimbus Analytics'
+returning id, props;
+10000101  {"name":"Nimbus Analytics Inc"}
+
+Script done on 2026-12-11 21:25:23-05:00 [COMMAND_EXIT_CODE="0"]

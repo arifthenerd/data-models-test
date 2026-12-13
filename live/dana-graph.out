@@ -1,0 +1,32 @@
+Script started on 2026-12-11 21:25:22-05:00 [COMMAND="sqlite3 -echo -header -column graph.db < dana-graph.sql" <not executed on terminal>]
+select e.type, n.label, n.props ->> 'name' as name
+from edges e join nodes n on n.id = e.dst
+where e.src = 1;
+type       label    name           
+---------  -------  ---------------
+HAS_SKILL  Skill    Rust           
+HAS_SKILL  Skill    C++            
+HAS_SKILL  Skill    Linux          
+HAS_SKILL  Skill    GCP            
+HAS_SKILL  Skill    Azure          
+HAS_SKILL  Skill    MongoDB        
+KNOWS      Person   Ira Sample     
+KNOWS      Person   Lee Mockford   
+KNOWS      Person   Max Stubbs     
+KNOWS      Person   Kai Mockford   
+KNOWS      Person   Max Example    
+KNOWS      Person   Eli Mockford   
+KNOWS      Person   Remy Testcase  
+KNOWS      Person   Noa Testcase   
+KNOWS      Person   Eli Fixture    
+KNOWS      Person   Tal Placeholder
+KNOWS      Person   Noa Stubbs     
+KNOWS      Person   Avi Fixture    
+KNOWS      Person   Noa Testcase   
+KNOWS      Person   Eli Example    
+KNOWS      Person   Avi Fixture    
+WORKED_AT  Company  Atlas Analytics
+WORKED_AT  Company  Atlas Cloud    
+WORKED_AT  Company  Blue Software  
+
+Script done on 2026-12-11 21:25:22-05:00 [COMMAND_EXIT_CODE="0"]

@@ -1,0 +1,11 @@
+Script started on 2026-12-11 21:25:23-05:00 [COMMAND="sqlite3 -echo rel.db < plan-rel.sql" <not executed on terminal>]
+explain query plan
+select distinct x.person_id from positions x
+join companies c on c.id = x.company_id
+where c.name = 'Nimbus Analytics';
+QUERY PLAN
+|--SEARCH c USING COVERING INDEX sqlite_autoindex_companies_1 (name=?)
+|--SEARCH x USING INDEX pos_company (company_id=?)
+`--USE TEMP B-TREE FOR DISTINCT
+
+Script done on 2026-12-11 21:25:23-05:00 [COMMAND_EXIT_CODE="0"]

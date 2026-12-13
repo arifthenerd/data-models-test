@@ -1,0 +1,18 @@
+Script started on 2026-12-11 21:25:23-05:00 [COMMAND="sqlite3 -echo -header -column rel.db < hops.sql" <not executed on terminal>]
+with recursive near(id, depth) as (
+  select 1, 0
+  union
+  select c.b, n.depth + 1 from near n
+  join connections c on c.a = n.id
+  where n.depth < 3)
+select hop, count(*) as people from (
+  select id, min(depth) as hop from near group by id)
+group by hop;
+hop  people
+---  ------
+0    1     
+1    15    
+2    292   
+3    5551  
+
+Script done on 2026-12-11 21:25:23-05:00 [COMMAND_EXIT_CODE="0"]

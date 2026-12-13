@@ -1,0 +1,71 @@
+Script started on 2026-12-11 21:25:22-05:00 [COMMAND="sqlite3 -echo -header -column rel.db < people.sql" <not executed on terminal>]
+select count(*) as people from people;
+people
+------
+100000
+select id, name, headline from people
+where id <= 60;
+id  name              headline           
+--  ----------------  -------------------
+1   Dana Example      Data Engineer      
+2   Eli Stubbs        Senior Engineer    
+3   Dana Dummy        Senior Engineer    
+4   Sam Mockford      Data Engineer      
+5   Max Testcase      Engineering Manager
+6   Eli Mockford      Staff Engineer     
+7   Max Placeholder   Backend Developer  
+8   Lee Fixture       Backend Developer  
+9   Eli Fixture       Staff Engineer     
+10  Dana Sample       Frontend Developer 
+11  Avi Placeholder   Senior Engineer    
+12  Jo Testcase       Software Engineer  
+13  Max Dummy         Senior Engineer    
+14  Dana Sample       Senior Engineer    
+15  Max Example       Software Engineer  
+16  Tal Fixture       Frontend Developer 
+17  Jo Sample         Data Engineer      
+18  Max Fixture       Engineering Manager
+19  Ira Fixture       Senior Engineer    
+20  Ira Testcase      Backend Developer  
+21  Eli Placeholder   Data Engineer      
+22  Avi Stubbs        Engineering Manager
+23  Kai Placeholder   Data Engineer      
+24  Kai Mockford      Engineering Manager
+25  Jo Testcase       Frontend Developer 
+26  Max Mockford      Architect          
+27  Sam Testcase      Backend Developer  
+28  Eli Placeholder   Data Engineer      
+29  Remy Testcase     Data Engineer      
+30  Tal Mockford      SRE                
+31  Ira Mockford      Architect          
+32  Noa Stubbs        Engineering Manager
+33  Remy Testcase     Architect          
+34  Sam Example       Staff Engineer     
+35  Noa Dummy         Software Engineer  
+36  Max Example       Backend Developer  
+37  Tal Fixture       Software Engineer  
+38  Remy Testcase     CTO                
+39  Remy Mockford     Architect          
+40  Kai Dummy         Backend Developer  
+41  Kai Mockford      Data Engineer      
+42  Dana Sample       Frontend Developer 
+43  Ira Dummy         Backend Developer  
+44  Jo Fixture        Frontend Developer 
+45  Kai Placeholder   Backend Developer  
+46  Tal Sample        Architect          
+47  Remy Dummy        SRE                
+48  Sam Sample        CTO                
+49  Tal Sample        Staff Engineer     
+50  Kai Dummy         Data Engineer      
+51  Dana Placeholder  Senior Engineer    
+52  Tal Fixture       SRE                
+53  Avi Example       Backend Developer  
+54  Jo Testcase       Staff Engineer     
+55  Remy Dummy        Frontend Developer 
+56  Remy Mockford     Frontend Developer 
+57  Jo Stubbs         Backend Developer  
+58  Tal Example       Backend Developer  
+59  Kai Testcase      Architect          
+60  Jo Placeholder    CTO                
+
+Script done on 2026-12-11 21:25:22-05:00 [COMMAND_EXIT_CODE="0"]

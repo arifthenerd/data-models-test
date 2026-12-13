@@ -1,0 +1,7 @@
+Script started on 2026-12-11 21:25:23-05:00 [COMMAND="sqlite3 -echo -column rel.db < rename-rel.sql" <not executed on terminal>]
+update companies set name = 'Nimbus Analytics Inc'
+where name = 'Nimbus Analytics'
+returning id, name;
+101  Nimbus Analytics Inc
+
+Script done on 2026-12-11 21:25:23-05:00 [COMMAND_EXIT_CODE="0"]

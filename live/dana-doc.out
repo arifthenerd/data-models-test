@@ -1,0 +1,52 @@
+Script started on 2026-12-11 21:25:22-05:00 [COMMAND="sqlite3 doc.db < dana-doc.sql | python3 -m json.tool" <not executed on terminal>]
+{
+    "name": "Dana Example",
+    "headline": "Data Engineer",
+    "positions": [
+        {
+            "company": "Atlas Cloud",
+            "title": "Senior Engineer",
+            "start": 2000,
+            "end": 2002
+        },
+        {
+            "company": "Blue Software",
+            "title": "Software Engineer",
+            "start": 2002,
+            "end": 2003
+        },
+        {
+            "company": "Atlas Analytics",
+            "title": "Data Engineer",
+            "start": 2003,
+            "end": 2004
+        }
+    ],
+    "skills": [
+        "Azure",
+        "C++",
+        "GCP",
+        "Linux",
+        "MongoDB",
+        "Rust"
+    ],
+    "connections": [
+        5977,
+        8574,
+        13413,
+        15654,
+        23284,
+        27822,
+        31467,
+        48460,
+        53230,
+        57398,
+        66619,
+        82453,
+        88291,
+        92347,
+        97729
+    ]
+}
+
+Script done on 2026-12-11 21:25:22-05:00 [COMMAND_EXIT_CODE="0"]
