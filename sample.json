@@ -1,0 +1,349 @@
+{
+ "dana": {
+  "id": 1,
+  "name": "Dana Example",
+  "headline": "Data Engineer",
+  "positions": [
+   {
+    "company": "Atlas Cloud",
+    "title": "Senior Engineer",
+    "start": 2000,
+    "end": 2002
+   },
+   {
+    "company": "Blue Software",
+    "title": "Software Engineer",
+    "start": 2002,
+    "end": 2003
+   },
+   {
+    "company": "Atlas Analytics",
+    "title": "Data Engineer",
+    "start": 2003,
+    "end": 2004
+   }
+  ],
+  "skills": [
+   "Azure",
+   "C++",
+   "GCP",
+   "Linux",
+   "MongoDB",
+   "Rust"
+  ],
+  "connections": [
+   5977,
+   8574,
+   13413,
+   15654,
+   23284,
+   27822,
+   31467,
+   48460,
+   53230,
+   57398,
+   66619,
+   82453,
+   88291,
+   92347,
+   97729
+  ]
+ },
+ "person_532": {
+  "id": 532,
+  "name": "Max Dummy",
+  "headline": "Architect",
+  "positions": [
+   {
+    "company": "Nimbus Analytics",
+    "title": "Data Engineer",
+    "start": 2015,
+    "end": 2016
+   },
+   {
+    "company": "Atlas Data",
+    "title": "Architect",
+    "start": 2016,
+    "end": 2017
+   },
+   {
+    "company": "Atlas Devices",
+    "title": "Architect",
+    "start": 2017,
+    "end": 2021
+   }
+  ],
+  "skills": [
+   "Kafka",
+   "Python",
+   "Ruby"
+  ],
+  "connections": [
+   4271,
+   7885,
+   7895,
+   40647,
+   46797,
+   49997,
+   52034,
+   53783,
+   55716,
+   68691,
+   69806,
+   73448,
+   74257,
+   74400,
+   79568,
+   85912,
+   93654,
+   95919,
+   96913,
+   97451
+  ]
+ },
+ "company_ids": {
+  "Atlas Analytics": 1,
+  "Atlas Cloud": 2,
+  "Blue Software": 18,
+  "Nimbus Analytics": 101
+ },
+ "rust_node_id": 20000001,
+ "friends": [
+  [
+   5977,
+   "Ira Sample"
+  ],
+  [
+   8574,
+   "Lee Mockford"
+  ],
+  [
+   13413,
+   "Max Stubbs"
+  ],
+  [
+   15654,
+   "Kai Mockford"
+  ],
+  [
+   23284,
+   "Max Example"
+  ],
+  [
+   27822,
+   "Eli Mockford"
+  ],
+  [
+   31467,
+   "Remy Testcase"
+  ],
+  [
+   48460,
+   "Noa Testcase"
+  ],
+  [
+   53230,
+   "Eli Fixture"
+  ],
+  [
+   57398,
+   "Tal Placeholder"
+  ],
+  [
+   66619,
+   "Noa Stubbs"
+  ],
+  [
+   82453,
+   "Avi Fixture"
+  ],
+  [
+   88291,
+   "Noa Testcase"
+  ],
+  [
+   92347,
+   "Eli Example"
+  ],
+  [
+   97729,
+   "Avi Fixture"
+  ]
+ ],
+ "first_workers_at_nimbus": [
+  [
+   532,
+   "Max Dummy"
+  ],
+  [
+   559,
+   "Remy Testcase"
+  ],
+  [
+   823,
+   "Dana Example"
+  ],
+  [
+   910,
+   "Max Mockford"
+  ],
+  [
+   1006,
+   "Jo Dummy"
+  ],
+  [
+   1082,
+   "Ira Testcase"
+  ]
+ ],
+ "graph_nodes": [
+  [
+   1,
+   "Person",
+   "{\"name\": \"Dana Example\", \"headline\": \"Data Engineer\"}"
+  ],
+  [
+   5977,
+   "Person",
+   "{\"name\": \"Ira Sample\", \"headline\": \"CTO\"}"
+  ],
+  [
+   10000002,
+   "Company",
+   "{\"name\": \"Atlas Cloud\"}"
+  ],
+  [
+   20000001,
+   "Skill",
+   "{\"name\": \"Rust\"}"
+  ]
+ ],
+ "graph_edges": [
+  [
+   1,
+   "WORKED_AT",
+   10000001
+  ],
+  [
+   1,
+   "WORKED_AT",
+   10000002
+  ],
+  [
+   1,
+   "WORKED_AT",
+   10000018
+  ],
+  [
+   1,
+   "KNOWS",
+   5977
+  ],
+  [
+   1,
+   "KNOWS",
+   8574
+  ],
+  [
+   1,
+   "KNOWS",
+   13413
+  ],
+  [
+   1,
+   "KNOWS",
+   15654
+  ],
+  [
+   1,
+   "KNOWS",
+   23284
+  ],
+  [
+   1,
+   "KNOWS",
+   27822
+  ],
+  [
+   1,
+   "KNOWS",
+   31467
+  ],
+  [
+   1,
+   "KNOWS",
+   48460
+  ],
+  [
+   1,
+   "KNOWS",
+   53230
+  ],
+  [
+   1,
+   "KNOWS",
+   57398
+  ],
+  [
+   1,
+   "KNOWS",
+   66619
+  ],
+  [
+   1,
+   "KNOWS",
+   82453
+  ],
+  [
+   1,
+   "KNOWS",
+   88291
+  ],
+  [
+   1,
+   "KNOWS",
+   92347
+  ],
+  [
+   1,
+   "KNOWS",
+   97729
+  ],
+  [
+   1,
+   "HAS_SKILL",
+   20000001
+  ],
+  [
+   1,
+   "HAS_SKILL",
+   20000007
+  ],
+  [
+   1,
+   "HAS_SKILL",
+   20000018
+  ],
+  [
+   1,
+   "HAS_SKILL",
+   20000020
+  ],
+  [
+   1,
+   "HAS_SKILL",
+   20000021
+  ],
+  [
+   1,
+   "HAS_SKILL",
+   20000023
+  ]
+ ],
+ "ratios": {
+  "worked_at doc/rel (shown takes)": 919,
+  "worked_at graph/rel": 301,
+  "near_rust doc/rel": 2.9,
+  "near_rust graph/rel": 1.13
+ }
+}
