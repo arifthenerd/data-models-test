@@ -1,0 +1,27 @@
+Script started on 2026-12-01 19:25:54-05:00 [COMMAND="python3 -I ask.py graph near_rust" <not executed on terminal>]
+with recursive near(id, depth) as (select ?, 0
+  union select e.dst, n.depth + 1 from near n join edges e
+  on e.src = n.id and e.type = 'KNOWS' where n.depth < 3)
+  select count(distinct n.id) from near n join edges h on
+  h.src = n.id and h.type = 'HAS_SKILL'
+  and h.dst = (select id from nodes where label = 'Skill'
+  and props ->> 'name' = 'Rust') where n.id <> 1
+plan  CO-ROUTINE near
+      SETUP
+      SCAN CONSTANT ROW
+      RECURSIVE STEP
+      SCAN n
+      SEARCH e USING COVERING INDEX e_out (src=? AND type=?)
+      USE TEMP B-TREE FOR count(DISTINCT)
+      SCAN n
+      SEARCH h USING COVERING INDEX e_in (dst=? AND type=?
+        AND src=?)
+      SCALAR SUBQUERY 3
+      SEARCH nodes USING INDEX n_label (label=?)
+rows  1
+first (800,)
+pass  0:1  1:15  2:293  3:5584
+time  median 4.773 ms
+      (7 runs, min 4.683, max 5.587)
+
+Script done on 2026-12-01 19:25:54-05:00 [COMMAND_EXIT_CODE="0"]

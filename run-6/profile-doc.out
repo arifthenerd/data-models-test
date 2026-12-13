@@ -1,0 +1,11 @@
+Script started on 2026-12-01 19:25:52-05:00 [COMMAND="python3 -I ask.py doc profile" <not executed on terminal>]
+select doc from profiles where id = ?
+plan  SEARCH profiles USING INTEGER PRIMARY KEY (rowid=?)
+rows  1
+first ('{"name": "Dana Example", "headline": "Data
+      Engineer", "positions": [{"company": "Atlas Cloud",
+      "title": "Senior Engineer", "start": 2000, "end":
+time  median 0.002 ms
+      (7 runs, min 0.002, max 0.024)
+
+Script done on 2026-12-01 19:25:52-05:00 [COMMAND_EXIT_CODE="0"]
