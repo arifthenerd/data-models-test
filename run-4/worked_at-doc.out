@@ -1,0 +1,12 @@
+Script started on 2026-12-01 19:25:09-05:00 [COMMAND="python3 -I ask.py doc worked_at" <not executed on terminal>]
+select distinct p.id from profiles p, json_each(p.doc,
+  '$.positions') e
+  where e.value ->> 'company' = ? order by 1
+plan  SCAN p
+      SCAN e VIRTUAL TABLE INDEX 3:
+rows  425
+first (532,)
+time  median 127.748 ms
+      (7 runs, min 127.259, max 131.137)
+
+Script done on 2026-12-01 19:25:10-05:00 [COMMAND_EXIT_CODE="0"]

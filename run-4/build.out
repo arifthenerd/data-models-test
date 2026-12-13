@@ -1,0 +1,48 @@
+Script started on 2026-12-01 19:24:51-05:00 [COMMAND="python3 -I models.py out 100000" <not executed on terminal>]
+SQLite 3.45.1, Python 3.12.3, Linux-6.6.87.1-microsoft-standard-WSL2-x86_64-with-glibc2.39
+100000 people, 200 companies, 1999766 stored connection rows, 7 runs each
+
+== profile / rel: median 0.009 ms (min 0.008, max 0.134), 1 rows
+   plan: SEARCH p USING INTEGER PRIMARY KEY (rowid=?) | CORRELATED SCALAR SUBQUERY 1 | SEARCH x USING INDEX pos_person (person_id=?) | SEARCH c USING INTEGER PRIMARY KEY (rowid=?) | CORRELATED SCALAR SUBQUERY 2 | USE TEMP B-TREE FOR json_group_array(ORDER BY) | SEARCH ps USING PRIMARY KEY (person_id=?) | SEARCH s USING INTEGER PRIMARY KEY (rowid=?)
+   first row: ('{"name":"Dana Example","headline":"Data Engineer","positions":[{"company":"Atlas Cloud","title":"Senior Engineer","start":2000,"end":2002},{"company":"Blue Software","title":"Software Engineer","start":2002,"end":2003},{"company":"Atlas Analytics","title":"Data Engineer","start":2003,"end":2004}],
+== profile / doc: median 0.002 ms (min 0.001, max 0.033), 1 rows
+   plan: SEARCH profiles USING INTEGER PRIMARY KEY (rowid=?)
+   first row: ('{"name": "Dana Example", "headline": "Data Engineer", "positions": [{"company": "Atlas Cloud", "title": "Senior Engineer", "start": 2000, "end": 2002}, {"company": "Blue Software", "title": "Software Engineer", "start": 2002, "end": 2003}, {"company": "Atlas Analytics", "title": "Data Engineer", "
+== profile / graph: median 0.010 ms (min 0.007, max 0.045), 9 rows
+   plan: SEARCH e USING INDEX e_out (src=? AND type=?) | SEARCH n USING INTEGER PRIMARY KEY (rowid=?)
+   first row: ('Skill', 'HAS_SKILL', '{"name": "Rust"}', None)
+
+== worked_at / rel: median 0.121 ms (min 0.115, max 0.526), 425 rows
+   plan: SEARCH c USING COVERING INDEX sqlite_autoindex_companies_1 (name=?) | SEARCH x USING INDEX pos_company (company_id=?) | USE TEMP B-TREE FOR DISTINCT
+   first row: (532,)
+== worked_at / doc: median 128.307 ms (min 126.739, max 131.379), 425 rows
+   plan: SCAN p | SCAN e VIRTUAL TABLE INDEX 3:
+   first row: (532,)
+== worked_at / graph: median 42.219 ms (min 41.451, max 44.557), 425 rows
+   plan: SEARCH e USING COVERING INDEX e_out (ANY(src) AND type=?) | BLOOM FILTER ON c (id=?) | SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+   first row: (532,)
+   same answer in all three: True
+
+== near_rust / rel: median 4.440 ms (min 4.276, max 4.934), 1 rows
+   plan: CO-ROUTINE near | SETUP | SCAN CONSTANT ROW | RECURSIVE STEP | SCAN n | SEARCH c USING PRIMARY KEY (a=?) | USE TEMP B-TREE FOR count(DISTINCT) | SEARCH s USING COVERING INDEX sqlite_autoindex_skills_1 (name=?) | SCAN n | SEARCH ps USING COVERING INDEX ps_skill (skill_id=? AND person_id=?)
+   first row: (800,)
+== near_rust / doc: median 13.179 ms (min 12.942, max 14.462), 1 rows
+   plan: CO-ROUTINE near | SETUP | SCAN CONSTANT ROW | RECURSIVE STEP | SCAN n | SEARCH p USING INTEGER PRIMARY KEY (rowid=?) | SCAN f VIRTUAL TABLE INDEX 3: | USE TEMP B-TREE FOR count(DISTINCT) | SCAN n | SEARCH p USING INTEGER PRIMARY KEY (rowid=?) | CORRELATED SCALAR SUBQUERY 3 | SCAN s VIRTUAL TABLE INDEX 3:
+   first row: (800,)
+== near_rust / graph: median 5.050 ms (min 4.929, max 5.576), 1 rows
+   plan: CO-ROUTINE near | SETUP | SCAN CONSTANT ROW | RECURSIVE STEP | SCAN n | SEARCH e USING COVERING INDEX e_out (src=? AND type=?) | USE TEMP B-TREE FOR count(DISTINCT) | SCAN n | SEARCH h USING COVERING INDEX e_in (dst=? AND type=? AND src=?) | SCALAR SUBQUERY 3 | SEARCH nodes USING INDEX n_label (label=?)
+   first row: (800,)
+   same answer in all three: True
+
+== worked_at / graph after: create index n_name on nodes(label, props ->> 'name')
+   median 0.080 ms (min 0.073, max 0.130), 425 rows, same answer: True
+   plan: SEARCH c USING INDEX n_name (label=? AND <expr>=?) | SEARCH e USING COVERING INDEX e_in (dst=? AND type=?) | USE TEMP B-TREE FOR DISTINCT
+
+== rename 'Nimbus Analytics' -> 'Nimbus Analytics Inc'
+   relational: 1 row, 1.412 ms
+   graph:      1 row, 2.273 ms
+   document:   425 rows (200562 bytes of JSON rewritten), 152.010 ms
+
+file sizes (MB): {"rel": 51.3, "doc": 52.5, "graph": 206.6}
+
+Script done on 2026-12-01 19:25:09-05:00 [COMMAND_EXIT_CODE="0"]

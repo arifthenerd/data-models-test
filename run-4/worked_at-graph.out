@@ -1,0 +1,15 @@
+Script started on 2026-12-01 19:25:10-05:00 [COMMAND="python3 -I ask.py graph worked_at" <not executed on terminal>]
+select distinct e.src from nodes c join edges e on e.dst =
+  c.id and e.type = 'WORKED_AT'
+  where c.label = 'Company' and c.props ->> 'name' = ? order
+  by 1
+plan  SEARCH e USING COVERING INDEX e_out (ANY(src) AND
+        type=?)
+      BLOOM FILTER ON c (id=?)
+      SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+rows  425
+first (532,)
+time  median 41.298 ms
+      (7 runs, min 40.854, max 43.171)
+
+Script done on 2026-12-01 19:25:11-05:00 [COMMAND_EXIT_CODE="0"]

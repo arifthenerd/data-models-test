@@ -1,0 +1,27 @@
+Script started on 2026-12-01 19:25:09-05:00 [COMMAND="python3 -I ask.py rel profile" <not executed on terminal>]
+select json_object('name', p.name, 'headline', p.headline,
+  'positions', (select
+  json_group_array(json_object('company', c.name, 'title',
+  x.title, 'start', x.start_year, 'end', x.end_year))
+  from positions x join companies c on c.id = x.company_id
+  where x.person_id = p.id),
+  'skills', (select json_group_array(s.name order by s.name)
+  from person_skills ps join skills s on s.id = ps.skill_id
+  where ps.person_id = p.id))
+  from people p where p.id = ?
+plan  SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+      CORRELATED SCALAR SUBQUERY 1
+      SEARCH x USING INDEX pos_person (person_id=?)
+      SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+      CORRELATED SCALAR SUBQUERY 2
+      USE TEMP B-TREE FOR json_group_array(ORDER BY)
+      SEARCH ps USING PRIMARY KEY (person_id=?)
+      SEARCH s USING INTEGER PRIMARY KEY (rowid=?)
+rows  1
+first ('{"name":"Dana Example","headline":"Data
+      Engineer","positions":[{"company":"Atlas
+      Cloud","title":"Senior
+time  median 0.005 ms
+      (7 runs, min 0.005, max 0.090)
+
+Script done on 2026-12-01 19:25:09-05:00 [COMMAND_EXIT_CODE="0"]
